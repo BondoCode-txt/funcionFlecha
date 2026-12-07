@@ -1,0 +1,657 @@
+/* ==========================================================================
+   MATRIX MAINFRAME TERMINAL — HOJA DE ESTILOS (css/style.css)
+   Efectos: Lluvia digital multicapa, CRT Scanlines, Glitch RGB, Escáner Láser,
+   HUD táctico con esquinas recortadas y reactividad de estado con :has()
+   ========================================================================== */
+
+:root {
+  --matrix-green: #00ff41;
+  --matrix-bright: #b8ffcb;
+  --matrix-mid: #00b82e;
+  --matrix-dark: #003b00;
+  --matrix-deep: #020c05;
+  --void-black: #010402;
+  --glitch-red: #ff003c;
+  --glitch-cyan: #00f0ff;
+  --glass-bg: rgba(2, 16, 6, 0.84);
+  --font-matrix: 'Courier New', 'Consolas', 'Lucida Console', monospace;
+}
+
+/* 1. RESET Y BASE DEL SISTEMA */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+::selection {
+  background: var(--matrix-green);
+  color: var(--void-black);
+  text-shadow: none;
+}
+
+html {
+  height: 100%;
+  background-color: var(--void-black);
+  overflow: hidden;
+  font-family: var(--font-matrix);
+}
+
+/* ==========================================================================
+   2. LLUVIA DIGITAL DE MATRIX EN PARALAJE (CAPAS DE FONDO SIN HTML EXTRA)
+   ========================================================================== */
+
+/* Capa 1: Lluvia de código Katakana + Hexadecimal en primer plano */
+html::before {
+  content: "ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ01011010ｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ0x9F4A1C8Eﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ11001010ｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ0x7B2D00FFﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ01110101ｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ0x3E8A1104ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ10100110ｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ0xC49F22B1";
+  position: fixed;
+  inset: -120% 0 0 0;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 1.05rem;
+  line-height: 2.35rem;
+  letter-spacing: 0.35rem;
+  color: rgba(0, 255, 65, 0.28);
+  text-shadow:
+    0 0 8px rgba(0, 255, 65, 0.7),
+    0 18px 4px rgba(184, 255, 203, 0.45);
+  word-break: break-all;
+  animation: lluviaMatrixRapida 16s linear infinite;
+}
+
+/* Capa 2: Lluvia profunda más lenta y difusa para efecto 3D */
+html::after {
+  content: "10010110 0x4F ｱｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄ 11010011 0x8A ﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ 00101110 0xFF ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾃﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍ 01010101 0x1C ｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ 11100010 0x99";
+  position: fixed;
+  inset: -140% -2% 0 -2%;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.8rem;
+  line-height: 1.65rem;
+  letter-spacing: 0.2rem;
+  color: rgba(0, 143, 17, 0.22);
+  filter: blur(0.6px);
+  word-break: break-all;
+  animation: lluviaMatrixLenta 28s linear infinite;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--matrix-green);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(0, 59, 0, 0.35) 0%, rgba(1, 4, 2, 0.92) 78%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 255, 65, 0.03) 0px,
+      rgba(0, 255, 65, 0.03) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 65, 0.03) 0px,
+      rgba(0, 255, 65, 0.03) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+  overflow: hidden;
+}
+
+/* Capa 3: Haz de energía central pulsando detrás del terminal */
+body::before {
+  content: "";
+  position: fixed;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(0, 255, 65, 0.16) 0%,
+    rgba(0, 143, 17, 0.06) 45%,
+    transparent 70%
+  );
+  z-index: 1;
+  pointer-events: none;
+  animation: pulsoNucleo 5s ease-in-out infinite alternate;
+}
+
+/* Capa 4: Filtro de Monitor CRT (Scanlines + Viñeta + Parpadeo orgánico) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      rgba(18, 16, 16, 0) 50%,
+      rgba(0, 0, 0, 0.38) 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 0, 0, 0.03),
+      rgba(0, 255, 0, 0.01),
+      rgba(0, 0, 255, 0.03)
+    ),
+    radial-gradient(
+      circle at center,
+      transparent 58%,
+      rgba(0, 0, 0, 0.78) 100%
+    );
+  background-size: 100% 4px, 6px 100%, 100% 100%;
+  animation: parpadeoCRT 0.14s infinite;
+}
+
+/* ==========================================================================
+   3. CONTENEDOR PRINCIPAL: CONSOLA HOLOGRÁFICA HUD (.contenedor)
+   ========================================================================== */
+
+.contenedor {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 560px;
+  padding: 3.4rem 2.4rem 3.2rem;
+  background:
+    /* Escáner láser animado vertical */
+    linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(0, 255, 65, 0.08) 48%,
+      rgba(184, 255, 203, 0.35) 50%,
+      rgba(0, 255, 65, 0.08) 52%,
+      transparent 100%
+    ),
+    /* Micro-retícula táctica */
+    radial-gradient(rgba(0, 255, 65, 0.14) 1px, transparent 1px),
+    var(--glass-bg);
+  background-size: 100% 220%, 18px 18px, 100% 100%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 255, 65, 0.45);
+  box-shadow:
+    0 0 25px rgba(0, 255, 65, 0.22),
+    0 0 70px rgba(0, 255, 65, 0.08),
+    inset 0 0 30px rgba(0, 255, 65, 0.1);
+  animation:
+    entradaTerminal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both,
+    escanerLaser 4.5s linear infinite;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+/* Esquinas tácticas iluminadas usando gradientes en el borde */
+.contenedor:hover {
+  transform: translateY(-3px);
+  border-color: var(--matrix-green);
+  box-shadow:
+    0 0 35px rgba(0, 255, 65, 0.38),
+    0 0 90px rgba(0, 255, 65, 0.14),
+    inset 0 0 35px rgba(0, 255, 65, 0.16);
+}
+
+/* Reactividad pura con :has() cuando el usuario escribe algo en el input */
+.contenedor:has(#nombre:not(:placeholder-shown)) {
+  border-color: var(--matrix-bright);
+  box-shadow:
+    0 0 40px rgba(0, 255, 65, 0.5),
+    0 0 100px rgba(0, 255, 65, 0.2),
+    inset 0 0 40px rgba(0, 255, 65, 0.2);
+}
+
+/* Barra superior de estado del Mainframe */
+.contenedor::before {
+  content: "● ZION_MAINFRAME // NODO: DOM-JS // ENLACE: ACTIVO";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.48rem 1.1rem;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.12rem;
+  color: var(--void-black);
+  background: linear-gradient(90deg, var(--matrix-green), var(--matrix-mid), var(--matrix-green));
+  text-shadow: none;
+  border-bottom: 1px solid var(--matrix-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Telemetría inferior de memoria y estado dinámico */
+.contenedor::after {
+  content: "[ MEM: 0x00F4A9 ]  [ PROTOCOLO: DESPERTAR ]  [ LISTO ]";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.42rem 1.1rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1rem;
+  color: rgba(0, 255, 65, 0.75);
+  background: rgba(0, 20, 6, 0.92);
+  border-top: 1px solid rgba(0, 255, 65, 0.3);
+  text-align: right;
+  transition: color 0.3s ease;
+}
+
+/* Cambia el mensaje de telemetría cuando hay texto escrito */
+.contenedor:has(#nombre:not(:placeholder-shown))::after {
+  content: "[ SEÑAL DETECTADA ]  [ BUFFER: CARGADO ]  [ EJECUTAR >> ]";
+  color: var(--matrix-bright);
+  text-shadow: 0 0 8px var(--matrix-green);
+}
+
+/* ==========================================================================
+   4. TIPOGRAFÍA CYBERPUNK, GLITCH RGB Y SUBTÍTULO DE CONSOLA
+   ========================================================================== */
+
+h1 {
+  position: relative;
+  font-size: clamp(1.45rem, 3.6vw, 2rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.14rem;
+  color: var(--matrix-bright);
+  margin-bottom: 0.75rem;
+  text-shadow:
+    0 0 10px var(--matrix-green),
+    0 0 22px rgba(0, 255, 65, 0.65);
+  animation: glitchTitulo 4s infinite;
+}
+
+h1::before {
+  content: ">_ ";
+  color: var(--matrix-green);
+  text-shadow: 0 0 12px var(--matrix-green);
+}
+
+/* Cursor tipo bloque parpadeando al final del título */
+h1::after {
+  content: "█";
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.9em;
+  color: var(--matrix-green);
+  animation: parpadeoCursor 0.85s steps(2, start) infinite;
+}
+
+p {
+  position: relative;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: rgba(184, 255, 203, 0.85);
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 1.85rem;
+  background: rgba(0, 45, 12, 0.38);
+  border-left: 3px solid var(--matrix-green);
+  letter-spacing: 0.05rem;
+}
+
+p::before {
+  content: "$ init --module ";
+  color: var(--matrix-green);
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   5. INPUT DE ACCESO NEURONAL (#nombre)
+   ========================================================================== */
+
+#nombre {
+  display: block;
+  width: 100%;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.2rem;
+  font-family: var(--font-matrix);
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.08rem;
+  color: var(--matrix-bright);
+  caret-color: var(--matrix-green);
+  background: rgba(1, 12, 4, 0.92);
+  border: 1px solid rgba(0, 255, 65, 0.55);
+  outline: none;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  box-shadow: inset 0 0 14px rgba(0, 255, 65, 0.14);
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#nombre::placeholder {
+  color: rgba(0, 255, 65, 0.45);
+  font-weight: normal;
+  letter-spacing: 0.06rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+#nombre:hover {
+  border-color: var(--matrix-green);
+  background: rgba(0, 28, 9, 0.95);
+}
+
+#nombre:focus {
+  border-color: var(--matrix-bright);
+  background: rgba(0, 38, 12, 0.96);
+  box-shadow:
+    0 0 20px rgba(0, 255, 65, 0.45),
+    inset 0 0 18px rgba(0, 255, 65, 0.28);
+  transform: scale(1.01);
+}
+
+#nombre:focus::placeholder {
+  opacity: 0.25;
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   6. BOTÓN TÁCTICO CON BARRIDO LÁSER (#btnSaludar)
+   ========================================================================== */
+
+#btnSaludar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.75rem;
+  font-family: var(--font-matrix);
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.22rem;
+  color: var(--matrix-green);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 59, 0, 0.75) 0%,
+    rgba(0, 24, 6, 0.95) 50%,
+    rgba(0, 59, 0, 0.75) 100%
+  );
+  border: 1.5px solid var(--matrix-green);
+  cursor: pointer;
+  overflow: hidden;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+  box-shadow:
+    0 0 16px rgba(0, 255, 65, 0.28),
+    inset 0 0 12px rgba(0, 255, 65, 0.2);
+  transition: all 0.25s ease;
+}
+
+/* Corchetes tácticos que se expanden en hover */
+#btnSaludar::before {
+  content: "[";
+  font-weight: normal;
+  opacity: 0.7;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+#btnSaludar::after {
+  content: "]";
+  font-weight: normal;
+  opacity: 0.7;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+#btnSaludar:hover {
+  color: var(--void-black);
+  background: var(--matrix-green);
+  border-color: var(--matrix-bright);
+  text-shadow: none;
+  box-shadow:
+    0 0 28px var(--matrix-green),
+    0 0 60px rgba(0, 255, 65, 0.55);
+  letter-spacing: 0.28rem;
+}
+
+#btnSaludar:hover::before {
+  transform: translateX(-6px);
+  opacity: 1;
+}
+
+#btnSaludar:hover::after {
+  transform: translateX(6px);
+  opacity: 1;
+}
+
+#btnSaludar:active {
+  transform: scale(0.97);
+  background: var(--matrix-bright);
+  box-shadow: 0 0 45px var(--matrix-bright);
+}
+
+/* ==========================================================================
+   7. CONSOLA DE SALIDA DEL DOM (#resultado)
+   ========================================================================== */
+
+#resultado {
+  position: relative;
+  min-height: 4.8rem;
+  padding: 1.85rem 1.15rem 1.05rem;
+  font-size: 1.02rem;
+  font-weight: bold;
+  line-height: 1.55;
+  letter-spacing: 0.05rem;
+  color: var(--matrix-bright);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 255, 65, 0.035),
+      rgba(0, 255, 65, 0.035) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    rgba(0, 14, 5, 0.92);
+  border: 1px dashed rgba(0, 255, 65, 0.6);
+  box-shadow: inset 0 0 22px rgba(0, 255, 65, 0.14);
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.75);
+  word-wrap: break-word;
+  transition: all 0.3s ease;
+}
+
+/* Etiqueta de cabecera incrustada en la caja de salida */
+#resultado::before {
+  content: "TRANSMISIÓN_ENTRANTE // OUTPUT_DOM";
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.64rem;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
+  color: var(--matrix-green);
+  background: rgba(0, 48, 14, 0.95);
+  border-right: 1px solid rgba(0, 255, 65, 0.45);
+  border-bottom: 1px solid rgba(0, 255, 65, 0.45);
+}
+
+/* Indicador de pulso en la esquina superior derecha del resultado */
+#resultado::after {
+  content: "◉ LIVE";
+  position: absolute;
+  top: 0.22rem;
+  right: 0.65rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08rem;
+  color: var(--matrix-green);
+  animation: pulsoLive 1.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   8. KEYFRAMES Y ANIMACIONES CINEMATOGRÁFICAS
+   ========================================================================== */
+
+@keyframes lluviaMatrixRapida {
+  0% {
+    transform: translateY(-20%);
+  }
+  100% {
+    transform: translateY(35%);
+  }
+}
+
+@keyframes lluviaMatrixLenta {
+  0% {
+    transform: translateY(-30%);
+  }
+  100% {
+    transform: translateY(25%);
+  }
+}
+
+@keyframes escanerLaser {
+  0% {
+    background-position: 0% -120%, 0 0, 0 0;
+  }
+  100% {
+    background-position: 0% 220%, 0 0, 0 0;
+  }
+}
+
+@keyframes entradaTerminal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92) translateY(18px);
+    filter: brightness(2.5) blur(4px);
+  }
+  60% {
+    opacity: 1;
+    filter: brightness(1.3) blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: brightness(1);
+  }
+}
+
+/* Glitch con aberración cromática roja y cian */
+@keyframes glitchTitulo {
+  0%, 88%, 100% {
+    transform: translate(0);
+    text-shadow:
+      0 0 10px var(--matrix-green),
+      0 0 22px rgba(0, 255, 65, 0.65);
+  }
+  90% {
+    transform: translate(-2px, 1px);
+    text-shadow:
+      2px 0 var(--glitch-red),
+      -2px 0 var(--glitch-cyan),
+      0 0 15px var(--matrix-green);
+  }
+  92% {
+    transform: translate(2px, -1px);
+    text-shadow:
+      -3px 0 var(--glitch-red),
+      3px 0 var(--glitch-cyan);
+  }
+  94% {
+    transform: translate(-1px, 0);
+    text-shadow:
+      2px 0 var(--glitch-cyan),
+      -2px 0 var(--glitch-red);
+  }
+  96% {
+    transform: translate(0);
+  }
+}
+
+@keyframes parpadeoCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes parpadeoCRT {
+  0% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.96;
+  }
+}
+
+@keyframes pulsoNucleo {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes pulsoLive {
+  0%, 100% {
+    opacity: 1;
+    text-shadow: 0 0 8px var(--matrix-green);
+  }
+  50% {
+    opacity: 0.3;
+    text-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE Y ACCESIBILIDAD
+   ========================================================================== */
+
+@media (max-width: 540px) {
+  .contenedor {
+    padding: 3.1rem 1.35rem 2.9rem;
+  }
+
+  .contenedor::before,
+  .contenedor::after {
+    font-size: 0.6rem;
+    letter-spacing: 0.05rem;
+  }
+
+  #btnSaludar {
+    letter-spacing: 0.14rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
